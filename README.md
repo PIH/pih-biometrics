@@ -27,7 +27,7 @@ Create a top-level directory for the application (eg. `/opt/pih-biometrics`).  C
 
 Add a `bin` subdirectory and add the `pih-biometrics-X.Y.Z.jar` file to it.  To obtain this jar file:
 
-1. Download specific version from [Maven Central](https://central.sonatype.com/artifact/org.pih/pih-biometrics)
+1. Download specific version from the [OpenMRS JFrog](https://openmrs.jfrog.io/ui/native/public/org/pih/pih-biometrics/)
 2. Grab specific version from an existing installation/server
 3. Build from source (see Developer instructions below)
 
@@ -179,7 +179,7 @@ Builds run in GitHub Actions on standard hosted runners - no self-hosted infrast
 * `.github/workflows/build-and-deploy.yml` builds and deploys a snapshot on every push to `master`
 * `.github/workflows/release.yml` (manually triggered) cuts a tagged release, then bumps and deploys the next snapshot
 
-Both publish to Maven Central (via `central-publishing-maven-plugin`), same as before; `pih-artifacts` is only used here for resolving the Neurotec dependencies, not for publishing this project's own artifacts.
+Both publish to the OpenMRS JFrog (`modules-pih` / `modules-pih-snapshots`); `pih-artifacts` is only used here for resolving the Neurotec dependencies, not for publishing this project's own artifacts.
 
 Both workflows skip tests (`-Dmaven.test.skip=true`). The test suite exercises the real Neurotec matching engine (`NBiometricClient`, `NLicense`), which requires the native SDK libraries and a valid Neurotec license file - neither of which belong on a shared hosted runner. Run tests locally instead, with the SDK installed as described above.
 

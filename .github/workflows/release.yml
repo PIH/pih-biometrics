@@ -20,10 +20,6 @@ jobs:
           java-version: 8
           cache: 'maven'
 
-      # Maven 3.9.x until central-publishing-maven-plugin handles Maven 3.10's release bundle
-      - name: Set up Maven
-        uses: PIH/openmrs-contrib-distro-tools/.github/actions/setup-maven@main
-
       - name: Setup Git Config
         run: |
           git config user.name "Github Action"
@@ -41,9 +37,9 @@ jobs:
                 <password>${env.GHA_WRITE_TOKEN}</password>
               </server>
               <server>
-                <id>sonatype-central</id>
-                <username>${env.SONATYPE_USERNAME}</username>
-                <password>${env.SONATYPE_PASSWORD}</password>
+                <id>openmrs-repo-modules-pih</id>
+                <username>${env.MAVEN_DEPLOY_USERNAME}</username>
+                <password>${env.MAVEN_DEPLOY_PASSWORD}</password>
               </server>
             </servers>
           </settings>
@@ -52,14 +48,12 @@ jobs:
       # Tests require the real Neurotec native libraries and a valid license file, neither of
       # which belong on a shared hosted runner - see README for how to run them locally.
       - name: Release prepare and perform
-        run: mvn -B -DpreparationGoals=clean -Darguments="-Dmaven.test.skip=true" release:prepare release:perform -Prelease --file pom.xml
+        run: mvn -B -DpreparationGoals=clean -Darguments="-Dmaven.test.skip=true" release:prepare release:perform --file pom.xml
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GHA_WRITE_TOKEN: ${{ secrets.GHA_WRITE_TOKEN }}
-          SONATYPE_USERNAME: ${{ secrets.SONATYPE_USERNAME }}
-          SONATYPE_PASSWORD: ${{ secrets.SONATYPE_PASSWORD }}
-          MAVEN_GPG_PASSPHRASE: ${{ secrets.SONATYPE_GPG_PASSPHRASE }}
-          MAVEN_GPG_KEY: ${{ secrets.SONATYPE_GPG_PRIVATE_KEY }}
+          MAVEN_DEPLOY_USERNAME: ${{ secrets.OPENMRS_MAVEN_USERNAME }}
+          MAVEN_DEPLOY_PASSWORD: ${{ secrets.OPENMRS_MAVEN_PASSWORD }}
           GITHUB_TOKEN: ${{ secrets.GHA_WRITE_TOKEN }}
 
       - name: Log in to GHCR
@@ -92,5 +86,5 @@ jobs:
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GHA_WRITE_TOKEN: ${{ secrets.GHA_WRITE_TOKEN }}
-          SONATYPE_USERNAME: ${{ secrets.SONATYPE_USERNAME }}
-          SONATYPE_PASSWORD: ${{ secrets.SONATYPE_PASSWORD }}
+          MAVEN_DEPLOY_USERNAME: ${{ secrets.OPENMRS_MAVEN_USERNAME }}
+          MAVEN_DEPLOY_PASSWORD: ${{ secrets.OPENMRS_MAVEN_PASSWORD }}
