@@ -148,11 +148,6 @@
                         <projectVersionPolicyId>SemVerVersionPolicy</projectVersionPolicyId>
                     </configuration>
                 </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-gpg-plugin</artifactId>
-                    <version>3.2.7</version>
-                </plugin>
             </plugins>
         </pluginManagement>
         <plugins>
@@ -171,17 +166,6 @@
                     <argLine>-Djna.library.path=${neurotecLibPath}</argLine>
                 </configuration>
             </plugin>
-            <plugin>
-                <groupId>org.sonatype.central</groupId>
-                <artifactId>central-publishing-maven-plugin</artifactId>
-                <version>0.11.0</version>
-                <extensions>true</extensions>
-                <configuration>
-                    <publishingServerId>sonatype-central</publishingServerId>
-                    <autoPublish>true</autoPublish>
-                    <waitUntil>published</waitUntil>
-                </configuration>
-            </plugin>
         </plugins>
     </build>
 
@@ -192,49 +176,16 @@
         </repository>
     </repositories>
 
-    <profiles>
-        <profile>
-            <id>release</id>
-            <activation>
-                <property>
-                    <name>deployRelease</name>
-                    <value>true</value>
-                </property>
-            </activation>
-            <build>
-                <plugins>
-                    <!--
-                    To deploy non-snapshot versions to Sonatype Central, signatures must be generated using gpg.
-                    The "bc" signer is a pure-Java (Bouncy Castle) implementation that can sign using an in-memory
-                    key/passphrase (eg. via MAVEN_GPG_KEY / MAVEN_GPG_PASSPHRASE env vars), without needing a
-                    gpg binary or keyring present on the build machine.
-                    -->
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-gpg-plugin</artifactId>
-                        <executions>
-                            <execution>
-                                <id>sign-artifacts</id>
-                                <phase>verify</phase>
-                                <goals>
-                                    <goal>sign</goal>
-                                </goals>
-                                <configuration>
-                                    <signer>bc</signer>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-    </profiles>
-
-    <!-- Not 'central': Maven 3.10+ only sends the 'central' server's credentials to Maven Central -->
     <distributionManagement>
+        <repository>
+            <id>openmrs-repo-modules-pih</id>
+            <name>Modules</name>
+            <url>https://openmrs.jfrog.io/artifactory/modules-pih/</url>
+        </repository>
         <snapshotRepository>
-            <id>sonatype-central</id>
-            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+            <id>openmrs-repo-modules-pih</id>
+            <name>OpenMRS Snapshots</name>
+            <url>https://openmrs.jfrog.io/artifactory/modules-pih-snapshots</url>
         </snapshotRepository>
     </distributionManagement>
 

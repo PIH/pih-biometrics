@@ -34,9 +34,9 @@ jobs:
                 <password>${env.GHA_WRITE_TOKEN}</password>
               </server>
               <server>
-                <id>sonatype-central</id>
-                <username>${env.SONATYPE_USERNAME}</username>
-                <password>${env.SONATYPE_PASSWORD}</password>
+                <id>openmrs-repo-modules-pih</id>
+                <username>${env.MAVEN_DEPLOY_USERNAME}</username>
+                <password>${env.MAVEN_DEPLOY_PASSWORD}</password>
               </server>
             </servers>
           </settings>
@@ -49,8 +49,8 @@ jobs:
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GHA_WRITE_TOKEN: ${{ secrets.GHA_WRITE_TOKEN }}
-          SONATYPE_USERNAME: ${{ secrets.SONATYPE_USERNAME }}
-          SONATYPE_PASSWORD: ${{ secrets.SONATYPE_PASSWORD }}
+          MAVEN_DEPLOY_USERNAME: ${{ secrets.OPENMRS_MAVEN_USERNAME }}
+          MAVEN_DEPLOY_PASSWORD: ${{ secrets.OPENMRS_MAVEN_PASSWORD }}
 
       - name: Log in to GHCR
         uses: docker/login-action@v3
